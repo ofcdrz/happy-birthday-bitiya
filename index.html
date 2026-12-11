@@ -17,7 +17,6 @@
   body {
     min-height:100vh;
     font-family: 'Poppins', sans-serif;
-    /* Soft professional pastel gradient */
     background: linear-gradient(135deg, #fdfbfb 0%, #f3e5f5 50%, #e1bee7 100%);
     display:flex; align-items:center; justify-content:center;
     overflow-x:hidden; position:relative; padding:20px;
@@ -69,7 +68,7 @@
   }
   
   .name {
-    font-family: 'Great Vibes', cursive; /* Elegant cursive font */
+    font-family: 'Great Vibes', cursive;
     font-size:clamp(45px, 10vw, 65px);
     color:#d81b60;
     line-height: 1.2;
@@ -150,8 +149,9 @@
 
     <!-- Photo Reveal Section -->
     <div class="photo-container" id="photoContainer">
-      <!-- Make sure your image is named bitiya.jpg and is in the same folder -->
-      <img src="bitiya.jpg" alt="Bitiya" onerror="this.src='https://via.placeholder.com/320x400?text=Photo+Not+Found'">
+      
+      <!-- YAHAN IMAGE KA NAAM bitiya.jpg SET HAI -->
+      <img src="bitiya.jpg" alt="Bitiya" onerror="this.src='https://images.unsplash.com/photo-1513151233558-d860c5398176?q=80&w=320&auto=format&fit=crop'">
       
       <p id="finalMsg">
         🥳 You are the cutest and the most special! 🥳<br>
@@ -189,7 +189,6 @@
     var end = Date.now() + duration;
 
     (function frame() {
-      // Use theme colors for confetti
       confetti({
         particleCount: 5,
         angle: 60,
