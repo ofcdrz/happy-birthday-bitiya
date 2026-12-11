@@ -38,7 +38,7 @@
     background:rgba(255, 255, 255, 0.85);
     backdrop-filter:blur(15px);
     -webkit-backdrop-filter:blur(15px);
-    border: 1px solid rgba(255,255,255,0.5);
+    border: 1px solid rgba(255,255,255,0.6);
     border-radius:30px;
     padding:45px 35px;
     max-width:550px; width:100%;
@@ -79,7 +79,16 @@
   .msg {
     font-size:16px; line-height:1.8;
     color:#4a148c; font-weight: 300;
+    margin-bottom: 20px;
+  }
+
+  /* Signature Style for Danish */
+  .signature {
+    font-family: 'Great Vibes', cursive;
+    font-size: 28px;
+    color: #8e24aa;
     margin-bottom: 25px;
+    margin-top: -5px;
   }
 
   /* Professional Button */
@@ -111,7 +120,7 @@
   }
   
   .photo-container img {
-    width: 100%; max-width: 320px;
+    width: 100%; max-width: 300px;
     border-radius: 20px;
     box-shadow: 0 15px 30px rgba(0,0,0,0.15);
     border: 5px solid #fff;
@@ -139,9 +148,12 @@
 
     <p class="msg">
       Meri pyari behen, aaj ka din bahut khaas hai! 🌸<br>
-      Bhagwan tumhe hamesha khush rakhe, tumhari har khwahish poori ho,<br>
+      Allah tumhe hamesha khush rakhe, tumhari har khwahish poori ho,<br>
       aur tumhare chehre ki yeh pyari si smile kabhi na jaaye.
     </p>
+
+    <!-- Wishing by Danish Added Here -->
+    <div class="signature">Wishing by Danish 💖</div>
 
     <button class="btn" id="giftBtn" onclick="celebrate()">
       🎁 Gift Kholo
@@ -150,7 +162,7 @@
     <!-- Photo Reveal Section -->
     <div class="photo-container" id="photoContainer">
       
-      <!-- YAHAN IMAGE KA NAAM bitiya.jpg SET HAI -->
+      <!-- Image path -->
       <img src="bitiya.jpg" alt="Bitiya" onerror="this.src='https://images.unsplash.com/photo-1513151233558-d860c5398176?q=80&w=320&auto=format&fit=crop'">
       
       <p id="finalMsg">
