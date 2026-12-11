@@ -4,112 +4,130 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Happy Birthday Bitiya 🎂💕</title>
+<!-- Elegant Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<!-- Confetti Library -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
 
   body {
     min-height:100vh;
-    font-family:'Segoe UI', 'Comic Sans MS', cursive, sans-serif;
-    background:linear-gradient(135deg, #ffd1e8 0%, #ffb3d9 40%, #ffc9de 70%, #e0bbff 100%);
-    display:flex; flex-direction:column; align-items:center; justify-content:center;
-    overflow-x:hidden; position:relative; text-align:center; padding:20px;
+    font-family: 'Poppins', sans-serif;
+    /* Soft professional pastel gradient */
+    background: linear-gradient(135deg, #fdfbfb 0%, #f3e5f5 50%, #e1bee7 100%);
+    display:flex; align-items:center; justify-content:center;
+    overflow-x:hidden; position:relative; padding:20px;
   }
 
-  /* floating hearts */
+  /* Floating Hearts Background */
   .heart {
-    position:fixed; bottom:-50px; font-size:22px;
-    animation:floatUp linear infinite; opacity:.8; pointer-events:none;
+    position:fixed; bottom:-50px; font-size:20px;
+    animation:floatUp linear infinite; opacity:0.6; pointer-events:none; z-index:0;
   }
   @keyframes floatUp {
-    0%   { transform:translateY(0) scale(1); opacity:.9; }
-    100% { transform:translateY(-110vh) scale(.4); opacity:0; }
+    0%   { transform:translateY(0) scale(0.8); opacity:0.8; }
+    100% { transform:translateY(-110vh) scale(1.2); opacity:0; }
   }
 
+  /* Main Glassmorphism Card */
   .card {
     position:relative; z-index:2;
-    background:rgba(255,255,255,.75);
-    backdrop-filter:blur(10px);
-    border:3px dashed #ff8fc7;
-    border-radius:35px;
-    padding:45px 30px 35px;
-    max-width:520px; width:100%;
-    box-shadow:0 20px 50px rgba(255,105,180,.35);
-    animation:popIn 1s cubic-bezier(.17,.89,.32,1.28);
+    background:rgba(255, 255, 255, 0.85);
+    backdrop-filter:blur(15px);
+    -webkit-backdrop-filter:blur(15px);
+    border: 1px solid rgba(255,255,255,0.5);
+    border-radius:30px;
+    padding:45px 35px;
+    max-width:550px; width:100%;
+    box-shadow:0 25px 50px rgba(156, 39, 176, 0.15);
+    text-align:center;
+    animation:popIn 1s cubic-bezier(0.16, 1, 0.3, 1);
   }
   @keyframes popIn {
-    from { transform:scale(.6); opacity:0; }
-    to   { transform:scale(1);  opacity:1; }
+    from { transform:translateY(30px); opacity:0; }
+    to   { transform:translateY(0);  opacity:1; }
   }
 
-  .cake { font-size:70px; animation:bounce 1.6s ease-in-out infinite; display:inline-block; }
+  /* Cake Animation */
+  .cake { font-size:60px; animation:bounce 2s ease-in-out infinite; display:inline-block; margin-bottom:10px; }
   @keyframes bounce {
-    0%,100% { transform:translateY(0) rotate(-4deg); }
-    50%     { transform:translateY(-15px) rotate(4deg); }
+    0%,100% { transform:translateY(0) rotate(-3deg); }
+    50%     { transform:translateY(-10px) rotate(3deg); }
   }
 
+  /* Elegant Typography */
   h1 {
-    font-size:clamp(28px, 7vw, 44px);
-    background:linear-gradient(90deg,#ff4fa3,#ff8a00,#c044ff,#ff4fa3);
-    background-size:300% auto;
-    -webkit-background-clip:text; background-clip:text;
-    -webkit-text-fill-color:transparent;
-    animation:shine 4s linear infinite;
-    margin:10px 0 6px;
+    font-size:clamp(24px, 5vw, 32px);
+    color: #6a1b9a;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
   }
-  @keyframes shine { to { background-position:300% center; } }
-
+  
   .name {
-    font-size:clamp(34px, 10vw, 60px);
-    color:#e6268a;
-    font-family:'Comic Sans MS', cursive;
-    text-shadow:3px 3px 0 #fff, 6px 6px 0 rgba(230,38,138,.25);
-    letter-spacing:2px;
-    animation:wobble 2.5s ease-in-out infinite;
-  }
-  @keyframes wobble {
-    0%,100% { transform:rotate(-2deg); }
-    50%     { transform:rotate(2deg); }
+    font-family: 'Great Vibes', cursive; /* Elegant cursive font */
+    font-size:clamp(45px, 10vw, 65px);
+    color:#d81b60;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(216, 27, 96, 0.15);
   }
 
   .msg {
-    margin:22px auto 10px;
-    font-size:17px; line-height:1.9;
-    color:#8a3b6b; max-width:400px;
+    font-size:16px; line-height:1.8;
+    color:#4a148c; font-weight: 300;
+    margin-bottom: 25px;
   }
 
+  /* Professional Button */
   .btn {
-    margin-top:22px;
-    background:linear-gradient(45deg,#ff6fb5,#ff9ecb);
+    background:linear-gradient(135deg, #ff4081, #f50057);
     color:#fff; border:none; border-radius:50px;
-    padding:15px 38px; font-size:18px; font-weight:bold;
-    cursor:pointer; font-family:inherit;
-    box-shadow:0 8px 20px rgba(255,111,181,.55);
-    transition:.25s;
+    padding:16px 40px; font-size:16px; font-weight: 600;
+    cursor:pointer; font-family:'Poppins', sans-serif;
+    box-shadow:0 10px 20px rgba(245, 0, 87, 0.3);
+    transition: all 0.3s ease;
+    letter-spacing: 0.5px;
+    display: inline-flex; align-items: center; gap: 8px;
   }
-  .btn:hover  { transform:translateY(-4px) scale(1.05); box-shadow:0 14px 28px rgba(255,111,181,.7); }
-  .btn:active { transform:scale(.96); }
+  .btn:hover { 
+    transform: translateY(-3px); 
+    box-shadow: 0 15px 25px rgba(245, 0, 87, 0.45); 
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn:disabled { background: #ccc; box-shadow: none; cursor: not-allowed; transform: none; }
 
-  /* balloons */
-  .balloon {
-    position:fixed; bottom:-160px; width:60px; height:75px;
-    border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
-    animation:fly linear infinite; opacity:.85; z-index:1;
+  /* Hidden Photo Reveal Section */
+  .photo-container {
+    max-height: 0; opacity: 0; overflow: hidden;
+    transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+    margin-top: 0;
   }
-  .balloon::after {
-    content:''; position:absolute; left:50%; top:100%;
-    width:2px; height:60px; background:rgba(255,255,255,.8); transform:translateX(-50%);
+  .photo-container.show {
+    max-height: 800px; opacity: 1; margin-top: 30px;
   }
-  @keyframes fly {
-    0%   { transform:translateY(0) rotate(0deg); }
-    100% { transform:translateY(-125vh) rotate(15deg); }
+  
+  .photo-container img {
+    width: 100%; max-width: 320px;
+    border-radius: 20px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    border: 5px solid #fff;
+    transform: scale(0.8);
+    transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
   }
-
-  .hidden { display:none; }
+  .photo-container.show img {
+    transform: scale(1);
+  }
 
   #finalMsg {
-    margin-top:20px; font-size:18px; color:#d81b8c; font-weight:bold;
-    animation:popIn .8s ease;
-    line-height:1.8;
+    font-size:15px; color:#6a1b9a; font-weight: 400;
+    line-height:1.8; margin-top: 20px;
+    border-top: 1px dashed #ce93d8;
+    padding-top: 20px;
   }
 </style>
 </head>
@@ -121,69 +139,81 @@
     <div class="name">Bitiya 💖</div>
 
     <p class="msg">
-      Aaj ka din bahut khaas hai, kyunki aaj tumhara birthday hai! 🎉<br>
-      Bhagwan tumhe hamesha khush rakhe,<br>
-      tumhari har chhoti-badi khwahish poori ho,<br>
-      aur tumhare chehre ki yeh pyaari si smile kabhi na jaaye. 🌸✨
+      Meri pyari behen, aaj ka din bahut khaas hai! 🌸<br>
+      Bhagwan tumhe hamesha khush rakhe, tumhari har khwahish poori ho,<br>
+      aur tumhare chehre ki yeh pyari si smile kabhi na jaaye.
     </p>
 
-    <button class="btn" onclick="celebrate()">🎁 Gift Kholo</button>
+    <button class="btn" id="giftBtn" onclick="celebrate()">
+      🎁 Gift Kholo
+    </button>
 
-    <p id="finalMsg" class="hidden">
-      🥳 You are the cutest, sweetest & most special! 🥳<br>
-      Stay blessed, stay happy forever, Bitiya! 💕<br>
-      <span style="font-size:26px;">🎈🎊🎂🎊🎈</span>
-    </p>
+    <!-- Photo Reveal Section -->
+    <div class="photo-container" id="photoContainer">
+      <!-- Make sure your image is named bitiya.jpg and is in the same folder -->
+      <img src="bitiya.jpg" alt="Bitiya" onerror="this.src='https://via.placeholder.com/320x400?text=Photo+Not+Found'">
+      
+      <p id="finalMsg">
+        🥳 You are the cutest and the most special! 🥳<br>
+        Stay blessed and keep smiling always, Bitiya! 💕<br>
+        <span style="font-size:24px; display:block; margin-top:10px;">🎈🎊🎂🎊🎈</span>
+      </p>
+    </div>
   </div>
 
 <script>
-  /* ----- floating hearts ----- */
+  /* ----- Floating Hearts Background ----- */
   const emojis = ['💖','💕','🌸','✨','🎀','💗','🦋'];
   setInterval(() => {
     const h = document.createElement('div');
     h.className = 'heart';
     h.textContent = emojis[Math.floor(Math.random()*emojis.length)];
     h.style.left = Math.random()*100 + 'vw';
-    h.style.animationDuration = (6 + Math.random()*6) + 's';
-    h.style.fontSize = (16 + Math.random()*22) + 'px';
+    h.style.animationDuration = (8 + Math.random()*6) + 's';
+    h.style.fontSize = (14 + Math.random()*20) + 'px';
     document.body.appendChild(h);
-    setTimeout(() => h.remove(), 13000);
-  }, 450);
+    setTimeout(() => h.remove(), 15000);
+  }, 600);
 
-  /* ----- balloons ----- */
-  const colors = ['#ff6fb5','#ffd166','#a06bff','#6bd5ff','#ff9ecb','#7bf1a8'];
-  function makeBalloon() {
-    const b = document.createElement('div');
-    b.className = 'balloon';
-    b.style.left = Math.random()*92 + 'vw';
-    b.style.background = colors[Math.floor(Math.random()*colors.length)];
-    b.style.animationDuration = (9 + Math.random()*7) + 's';
-    b.style.width = (45 + Math.random()*35) + 'px';
-    b.style.height = (60 + Math.random()*40) + 'px';
-    document.body.appendChild(b);
-    setTimeout(() => b.remove(), 17000);
-  }
-  setInterval(makeBalloon, 1200);
-  for (let i=0;i<4;i++) setTimeout(makeBalloon, i*300);
-
-  /* ----- confetti on button ----- */
+  /* ----- Celebrate & Reveal Photo ----- */
   function celebrate() {
-    document.getElementById('finalMsg').classList.remove('hidden');
-    for (let i=0;i<120;i++) {
-      setTimeout(() => {
-        const c = document.createElement('div');
-        c.textContent = ['🎉','🎊','⭐','💖','🎈','✨'][Math.floor(Math.random()*6)];
-        c.style.cssText = `position:fixed; left:${Math.random()*100}vw; top:-40px;
-          font-size:${14+Math.random()*22}px; z-index:9999; pointer-events:none;`;
-        document.body.appendChild(c);
-        const dur = 2500 + Math.random()*2000;
-        c.animate([
-          { transform:`translateY(0) rotate(0deg)`, opacity:1 },
-          { transform:`translateY(105vh) rotate(${720*(Math.random()>.5?1:-1)}deg)`, opacity:0 }
-        ], { duration:dur, easing:'ease-in' });
-        setTimeout(() => c.remove(), dur);
-      }, i*20);
-    }
+    // 1. Hide the button
+    const btn = document.getElementById('giftBtn');
+    btn.style.display = 'none';
+
+    // 2. Show the photo container smoothly
+    document.getElementById('photoContainer').classList.add('show');
+
+    // 3. Professional Confetti Burst
+    var duration = 3000;
+    var end = Date.now() + duration;
+
+    (function frame() {
+      // Use theme colors for confetti
+      confetti({
+        particleCount: 5,
+        angle: 60,
+        spread: 55,
+        origin: { x: 0 },
+        colors: ['#ff4081', '#f50057', '#6a1b9a', '#ce93d8']
+      });
+      confetti({
+        particleCount: 5,
+        angle: 120,
+        spread: 55,
+        origin: { x: 1 },
+        colors: ['#ff4081', '#f50057', '#6a1b9a', '#ce93d8']
+      });
+
+      if (Date.now() < end) {
+        requestAnimationFrame(frame);
+      }
+    }());
+
+    // 4. Scroll to photo gently on mobile
+    setTimeout(() => {
+      document.getElementById('photoContainer').scrollIntoView({ behavior: 'smooth', block: 'end' });
+    }, 500);
   }
 </script>
 </body>
