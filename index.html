@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Bitiya 🎂💕</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    min-height:100vh;
+    font-family:'Segoe UI', 'Comic Sans MS', cursive, sans-serif;
+    background:linear-gradient(135deg, #ffd1e8 0%, #ffb3d9 40%, #ffc9de 70%, #e0bbff 100%);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    overflow-x:hidden; position:relative; text-align:center; padding:20px;
+  }
+
+  /* floating hearts */
+  .heart {
+    position:fixed; bottom:-50px; font-size:22px;
+    animation:floatUp linear infinite; opacity:.8; pointer-events:none;
+  }
+  @keyframes floatUp {
+    0%   { transform:translateY(0) scale(1); opacity:.9; }
+    100% { transform:translateY(-110vh) scale(.4); opacity:0; }
+  }
+
+  .card {
+    position:relative; z-index:2;
+    background:rgba(255,255,255,.75);
+    backdrop-filter:blur(10px);
+    border:3px dashed #ff8fc7;
+    border-radius:35px;
+    padding:45px 30px 35px;
+    max-width:520px; width:100%;
+    box-shadow:0 20px 50px rgba(255,105,180,.35);
+    animation:popIn 1s cubic-bezier(.17,.89,.32,1.28);
+  }
+  @keyframes popIn {
+    from { transform:scale(.6); opacity:0; }
+    to   { transform:scale(1);  opacity:1; }
+  }
+
+  .cake { font-size:70px; animation:bounce 1.6s ease-in-out infinite; display:inline-block; }
+  @keyframes bounce {
+    0%,100% { transform:translateY(0) rotate(-4deg); }
+    50%     { transform:translateY(-15px) rotate(4deg); }
+  }
+
+  h1 {
+    font-size:clamp(28px, 7vw, 44px);
+    background:linear-gradient(90deg,#ff4fa3,#ff8a00,#c044ff,#ff4fa3);
+    background-size:300% auto;
+    -webkit-background-clip:text; background-clip:text;
+    -webkit-text-fill-color:transparent;
+    animation:shine 4s linear infinite;
+    margin:10px 0 6px;
+  }
+  @keyframes shine { to { background-position:300% center; } }
+
+  .name {
+    font-size:clamp(34px, 10vw, 60px);
+    color:#e6268a;
+    font-family:'Comic Sans MS', cursive;
+    text-shadow:3px 3px 0 #fff, 6px 6px 0 rgba(230,38,138,.25);
+    letter-spacing:2px;
+    animation:wobble 2.5s ease-in-out infinite;
+  }
+  @keyframes wobble {
+    0%,100% { transform:rotate(-2deg); }
+    50%     { transform:rotate(2deg); }
+  }
+
+  .msg {
+    margin:22px auto 10px;
+    font-size:17px; line-height:1.9;
+    color:#8a3b6b; max-width:400px;
+  }
+
+  .btn {
+    margin-top:22px;
+    background:linear-gradient(45deg,#ff6fb5,#ff9ecb);
+    color:#fff; border:none; border-radius:50px;
+    padding:15px 38px; font-size:18px; font-weight:bold;
+    cursor:pointer; font-family:inherit;
+    box-shadow:0 8px 20px rgba(255,111,181,.55);
+    transition:.25s;
+  }
+  .btn:hover  { transform:translateY(-4px) scale(1.05); box-shadow:0 14px 28px rgba(255,111,181,.7); }
+  .btn:active { transform:scale(.96); }
+
+  /* balloons */
+  .balloon {
+    position:fixed; bottom:-160px; width:60px; height:75px;
+    border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation:fly linear infinite; opacity:.85; z-index:1;
+  }
+  .balloon::after {
+    content:''; position:absolute; left:50%; top:100%;
+    width:2px; height:60px; background:rgba(255,255,255,.8); transform:translateX(-50%);
+  }
+  @keyframes fly {
+    0%   { transform:translateY(0) rotate(0deg); }
+    100% { transform:translateY(-125vh) rotate(15deg); }
+  }
+
+  .hidden { display:none; }
+
+  #finalMsg {
+    margin-top:20px; font-size:18px; color:#d81b8c; font-weight:bold;
+    animation:popIn .8s ease;
+    line-height:1.8;
+  }
+</style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="cake">🎂</div>
+    <h1>Happy Birthday</h1>
+    <div class="name">Bitiya 💖</div>
+
+    <p class="msg">
+      Aaj ka din bahut khaas hai, kyunki aaj tumhara birthday hai! 🎉<br>
+      Bhagwan tumhe hamesha khush rakhe,<br>
+      tumhari har chhoti-badi khwahish poori ho,<br>
+      aur tumhare chehre ki yeh pyaari si smile kabhi na jaaye. 🌸✨
+    </p>
+
+    <button class="btn" onclick="celebrate()">🎁 Gift Kholo</button>
+
+    <p id="finalMsg" class="hidden">
+      🥳 You are the cutest, sweetest & most special! 🥳<br>
+      Stay blessed, stay happy forever, Bitiya! 💕<br>
+      <span style="font-size:26px;">🎈🎊🎂🎊🎈</span>
+    </p>
+  </div>
+
+<script>
+  /* ----- floating hearts ----- */
+  const emojis = ['💖','💕','🌸','✨','🎀','💗','🦋'];
+  setInterval(() => {
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    h.style.left = Math.random()*100 + 'vw';
+    h.style.animationDuration = (6 + Math.random()*6) + 's';
+    h.style.fontSize = (16 + Math.random()*22) + 'px';
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 13000);
+  }, 450);
+
+  /* ----- balloons ----- */
+  const colors = ['#ff6fb5','#ffd166','#a06bff','#6bd5ff','#ff9ecb','#7bf1a8'];
+  function makeBalloon() {
+    const b = document.createElement('div');
+    b.className = 'balloon';
+    b.style.left = Math.random()*92 + 'vw';
+    b.style.background = colors[Math.floor(Math.random()*colors.length)];
+    b.style.animationDuration = (9 + Math.random()*7) + 's';
+    b.style.width = (45 + Math.random()*35) + 'px';
+    b.style.height = (60 + Math.random()*40) + 'px';
+    document.body.appendChild(b);
+    setTimeout(() => b.remove(), 17000);
+  }
+  setInterval(makeBalloon, 1200);
+  for (let i=0;i<4;i++) setTimeout(makeBalloon, i*300);
+
+  /* ----- confetti on button ----- */
+  function celebrate() {
+    document.getElementById('finalMsg').classList.remove('hidden');
+    for (let i=0;i<120;i++) {
+      setTimeout(() => {
+        const c = document.createElement('div');
+        c.textContent = ['🎉','🎊','⭐','💖','🎈','✨'][Math.floor(Math.random()*6)];
+        c.style.cssText = `position:fixed; left:${Math.random()*100}vw; top:-40px;
+          font-size:${14+Math.random()*22}px; z-index:9999; pointer-events:none;`;
+        document.body.appendChild(c);
+        const dur = 2500 + Math.random()*2000;
+        c.animate([
+          { transform:`translateY(0) rotate(0deg)`, opacity:1 },
+          { transform:`translateY(105vh) rotate(${720*(Math.random()>.5?1:-1)}deg)`, opacity:0 }
+        ], { duration:dur, easing:'ease-in' });
+        setTimeout(() => c.remove(), dur);
+      }, i*20);
+    }
+  }
+</script>
+</body>
+</html>
